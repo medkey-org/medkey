@@ -42,7 +42,7 @@ class WorkflowTransitionWidget extends Widget
             $basePath .
             DIRECTORY_SEPARATOR .
             'bin print-workflow/print ' .
-            $id;
+            escapeshellarg($id);
         $image = shell_exec($command);
         if (empty($image)) {
             return ConfigModule::t('workflow', 'No any transitions');
